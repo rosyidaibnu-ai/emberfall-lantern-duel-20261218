@@ -26,7 +26,7 @@ body {
 }
 .top-actions button:hover, #end-turn:hover:not(:disabled) { background: #45347c; }
 #table {
-  position: relative; padding: 5px 14px 2px; display: flex; flex-direction: column; gap: 5px;
+  position: relative; padding: 5px 14px 2px; display: flex; flex-direction: column; gap: 4px;
   background:
     radial-gradient(700px 300px at 50% 46%, #2e5d4f88, transparent 70%),
     radial-gradient(900px 500px at 50% 110%, #59331f66, transparent 70%);
@@ -65,8 +65,8 @@ body {
 .mana-pips i.spent { background: #35506e; }
 
 .hand-row, .board-row { display: flex; justify-content: center; align-items: flex-end; gap: 8px; min-height: 104px; }
-.board-row { min-height: 144px; padding: 4px 30px; border-radius: 18px; background: #ffffff10; border: 1px dashed #ffffff2a; align-items: center; }
-.enemy-hand { min-height: 26px; align-items: flex-start; }
+.board-row { min-height: 144px; padding: 4px 28px; border-radius: 18px; background: #ffffff10; border: 1px dashed #ffffff2a; align-items: center; }
+.enemy-hand { min-height: 26px; align-items: flex-start; z-index: 2; }
 .card-back {
   width: 46px; height: 62px; margin-top: -30px; border-radius: 8px; display: grid; place-items: center;
   background: repeating-linear-gradient(45deg, #3a2a63 0 7px, #2a2050 7px 14px);
@@ -74,7 +74,7 @@ body {
 }
 #midline { display: flex; align-items: center; gap: 16px; padding: 0 34px; }
 #deck-pile {
-  width: 50px; height: 56px; border-radius: 9px; display: grid; place-content: center; text-align: center;
+  width: 50px; height: 56px; border-radius: 9px; display: grid; place-content: center; text-align: center; flex: none;
   background: repeating-linear-gradient(-45deg, #274b5e 0 7px, #17303f 7px 14px);
   border: 2px solid #57c8ff; font-size: 22px; font-weight: bold;
 }
@@ -86,7 +86,7 @@ kbd { background: #0d0a20; border: 1px solid #6a56b3; border-bottom-width: 3px; 
 
 /* --- the card itself --- */
 .card {
-  --suit: #888; position: relative; width: 110px; height: 140px; flex: none;
+  --suit: #888; position: relative; width: 110px; height: 140px; flex: none; user-select: none;
   border-radius: 11px; padding: 5px 6px; color: #241b33; cursor: default;
   background: linear-gradient(165deg, #fff6dd, #f0dfae 58%, #dec98f);
   border: 3px solid var(--suit);
@@ -94,7 +94,7 @@ kbd { background: #0d0a20; border: 1px solid #6a56b3; border-bottom-width: 3px; 
   transition: transform .16s, box-shadow .16s; animation: deal .35s both;
 }
 @keyframes deal { from { transform: translateY(26px) rotate(-3deg); opacity: 0; } }
-#player-hand .card { width: 120px; height: 148px; margin-bottom: -6px; }
+#player-hand .card { width: 120px; height: 148px; margin-bottom: -4px; }
 #player-hand .card:hover { transform: translateY(-16px) scale(1.06); z-index: 5; }
 .card.playable { cursor: pointer; box-shadow: 0 0 0 2px #ffe9a8, 0 0 20px #ffcf6e99, 0 6px 14px #000a; }
 .card.selected { transform: translateY(-22px) scale(1.09); box-shadow: 0 0 0 3px #fff, 0 0 30px var(--suit); z-index: 6; }
@@ -113,6 +113,7 @@ kbd { background: #0d0a20; border: 1px solid #6a56b3; border-bottom-width: 3px; 
 .art { border-radius: 7px; overflow: hidden; border: 2px solid #241b3355; }
 .art svg { display: block; width: 100%; height: 42px; }
 #player-hand .art svg { height: 46px; }
+.board-row .card { margin-top: 2px; }
 .suit-line { font-size: 11.5px; font-weight: bold; color: #4a3a63; text-align: center; margin-top: 2px; }
 .suit-line .glyph { color: var(--suit); font-size: 14px; }
 .card-text { font-size: 10.5px; line-height: 1.18; text-align: center; color: #3d3157; min-height: 25px; }

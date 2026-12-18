@@ -1,4 +1,5 @@
-// Emberfall, a best-card-game entry (Node 22, standard library only): the game is this directory's
+// Emberfall — Duel of the Four Lanterns, entered for make.fun's best card game bounty.
+// A best-card-game entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
 // screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the

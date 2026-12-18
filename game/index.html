@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall — Duel of the Four Lanterns</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="app" aria-label="Emberfall card duel">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">✦</span> EMBERFALL <small>Duel of the Four Lanterns</small></div>
+    <div id="turn-banner">Your turn</div>
+    <div class="top-actions">
+      <button id="sound-btn" type="button" title="Toggle sound (M)">Sound on</button>
+      <button id="help-btn" type="button" title="How to play (H)">How to play</button>
+      <button id="restart-btn" type="button" title="Restart duel (R)">Restart</button>
+    </div>
+  </header>
+
+  <section id="table">
+    <div id="lanterns" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <div class="hero-row" id="enemy-hero-row"></div>
+    <div class="hand-row enemy-hand" id="enemy-hand" aria-label="Opponent hand"></div>
+    <div class="board-row" id="enemy-board" aria-label="Opponent board"></div>
+
+    <div id="midline">
+      <div id="deck-pile" title="Your deck"><span id="deck-count">30</span><small>deck</small></div>
+      <div id="message" role="status">Choose a card to play.</div>
+      <button id="end-turn" type="button">End turn <kbd>Space</kbd></button>
+    </div>
+
+    <div class="board-row" id="player-board" aria-label="Your board"></div>
+    <div class="hero-row" id="player-hero-row"></div>
+    <div class="hand-row" id="player-hand" aria-label="Your hand"></div>
+  </section>
+
+  <aside id="side">
+    <h2>Duel log</h2>
+    <ol id="log"></ol>
+    <div id="combo-box">
+      <h3>Lantern combos</h3>
+      <p><b class="ember">▲ Ember</b> burns · <b class="tide">● Tide</b> freezes &amp; draws</p>
+      <p><b class="grove">◆ Grove</b> grows &amp; guards · <b class="star">★ Star</b> strikes twice</p>
+      <p class="dim">Play two cards of one suit in a turn to light its lantern: +1 mana next turn.</p>
+    </div>
+    <p id="keys-help">Keys: <kbd>1</kbd>–<kbd>8</kbd> select card · <kbd>Enter</kbd> play · click a ready ally, then a target · <kbd>Space</kbd> end turn · <kbd>M</kbd> sound</p>
+  </aside>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <div id="overlay-kicker">A duel of lanterns</div>
+      <h1 id="overlay-title">EMBERFALL</h1>
+      <p id="overlay-text"></p>
+      <div id="overlay-stats"></div>
+      <div id="difficulty-row">
+        <button type="button" data-diff="casual">Casual<br><small>Keeper 20 life</small></button>
+        <button type="button" data-diff="keeper" class="chosen">Keeper<br><small>24 life, sharp trades</small></button>
+        <button type="button" data-diff="grand">Grand Keeper<br><small>28 life, full hand</small></button>
+      </div>
+      <button id="overlay-main" type="button">Light the lanterns — play</button>
+      <p id="overlay-foot">Play creatures, guard your lantern, and bring the Keeper from 24 life to 0 before your own flame goes out.</p>
+    </div>
+  </div>
+  <div id="floaters" aria-hidden="true"></div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
